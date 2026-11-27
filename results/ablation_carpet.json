@@ -1,0 +1,153 @@
+{
+  "category": "carpet",
+  "seed": 42,
+  "layers": [
+    {
+      "layers": [
+        "layer2"
+      ],
+      "embed_dim": 512,
+      "n_memory": 2195,
+      "spatial": [
+        28,
+        28
+      ],
+      "image_auroc": 0.9514446227929374,
+      "pixel_auroc": 0.9871968329568614,
+      "pro": 0.9319087432316663,
+      "fit_seconds": 18.10647364999977,
+      "ms_per_image": 21.2163960854651
+    },
+    {
+      "layers": [
+        "layer3"
+      ],
+      "embed_dim": 1024,
+      "n_memory": 549,
+      "spatial": [
+        14,
+        14
+      ],
+      "image_auroc": 0.9867576243980738,
+      "pixel_auroc": 0.9848247097207583,
+      "pro": 0.8936628367977331,
+      "fit_seconds": 19.99302778800029,
+      "ms_per_image": 31.117074632476992
+    },
+    {
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "embed_dim": 1536,
+      "n_memory": 2195,
+      "spatial": [
+        28,
+        28
+      ],
+      "image_auroc": 0.9887640449438202,
+      "pixel_auroc": 0.9884158323176446,
+      "pro": 0.9271920005195685,
+      "fit_seconds": 23.961525296999753,
+      "ms_per_image": 48.193900735037055
+    }
+  ],
+  "coreset": [
+    {
+      "ratio": 0.01,
+      "sampler": "coreset",
+      "n_memory": 2195,
+      "n_patches_full": 219520,
+      "memory_seconds": 3.1417292010000892,
+      "image_auroc": 0.9887640449438202,
+      "image_auroc_plain": 0.9895666131621188,
+      "pixel_auroc": 0.9884158323176446,
+      "pro": 0.9271920005195685,
+      "ms_per_image": 35.65914724786359,
+      "ms_backbone": 26.968673820511345,
+      "ms_search": 8.690473427352241
+    },
+    {
+      "ratio": 0.01,
+      "sampler": "random",
+      "n_memory": 2195,
+      "n_patches_full": 219520,
+      "memory_seconds": 0.002698907999729272,
+      "image_auroc": 0.9967897271268058,
+      "image_auroc_plain": 0.9959871589085072,
+      "pixel_auroc": 0.989657169980847,
+      "pro": 0.9369785375416908,
+      "ms_per_image": 35.12784677777512,
+      "ms_backbone": 26.49940390599043,
+      "ms_search": 8.628442871784687
+    },
+    {
+      "ratio": 0.1,
+      "sampler": "coreset",
+      "n_memory": 21952,
+      "n_patches_full": 219520,
+      "memory_seconds": 27.532554696999796,
+      "image_auroc": 0.9951845906902086,
+      "image_auroc_plain": 0.9955858747993579,
+      "pixel_auroc": 0.9892393424156609,
+      "pro": 0.9330609699090191,
+      "ms_per_image": 131.0777726666662,
+      "ms_backbone": 27.02868446153338,
+      "ms_search": 104.04908820513282
+    },
+    {
+      "ratio": 0.1,
+      "sampler": "random",
+      "n_memory": 21952,
+      "n_patches_full": 219520,
+      "memory_seconds": 0.030041099000300164,
+      "image_auroc": 0.9951845906902086,
+      "image_auroc_plain": 0.9931781701444623,
+      "pixel_auroc": 0.9893578146221094,
+      "pro": 0.9338762073674184,
+      "ms_per_image": 140.29712476922913,
+      "ms_backbone": 30.534218948711594,
+      "ms_search": 109.76290582051755
+    },
+    {
+      "ratio": 0.25,
+      "sampler": "coreset",
+      "n_memory": 54880,
+      "n_patches_full": 219520,
+      "memory_seconds": 74.19723787300018,
+      "image_auroc": 0.9971910112359551,
+      "image_auroc_plain": 0.9959871589085072,
+      "pixel_auroc": 0.9893761707413762,
+      "pro": 0.9332348993698338,
+      "ms_per_image": 311.09025565812664,
+      "ms_backbone": 29.4102310769289,
+      "ms_search": 281.68002458119776
+    },
+    {
+      "ratio": 0.25,
+      "sampler": "random",
+      "n_memory": 54880,
+      "n_patches_full": 219520,
+      "memory_seconds": 0.08335651400011557,
+      "image_auroc": 0.9963884430176566,
+      "image_auroc_plain": 0.9955858747993579,
+      "pixel_auroc": 0.9893633652829081,
+      "pro": 0.9346320976431188,
+      "ms_per_image": 286.96151177778546,
+      "ms_backbone": 26.6799720512865,
+      "ms_search": 260.281539726499
+    }
+  ],
+  "smoothing": {
+    "sigma": 4.0,
+    "pixel_auroc_smooth": 0.9884158323176446,
+    "pro_smooth": 0.9271920005195685,
+    "pixel_auroc_raw": 0.9885837685448565,
+    "pro_raw": 0.9297519504276307
+  },
+  "reweight": {
+    "neighbors": 9,
+    "image_auroc_reweighted": 0.9887640449438202,
+    "image_auroc_plain_max": 0.9895666131621188
+  }
+}

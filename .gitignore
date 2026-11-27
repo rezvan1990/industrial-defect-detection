@@ -1,0 +1,31 @@
+# Dataset and downloaded archives. MVTec AD is CC BY-NC-SA and is not part of this repo.
+data/
+*.tar
+*.tar.xz
+*.tar.gz
+*.zip
+
+# Weights and embeddings
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+embeddings/
+checkpoints/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Local runs
+*.log
+.DS_Store
+.ipynb_checkpoints/

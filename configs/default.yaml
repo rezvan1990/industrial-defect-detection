@@ -1,0 +1,52 @@
+# Fixed for every number reported in the README.
+seed: 42
+image_size: 224
+data_root: data
+batch_size: 8
+num_workers: 0
+
+patchcore:
+  # WideResNet-50 stages. layer2 is the finer grid; layer3 is upsampled to it.
+  layers: [layer2, layer3]
+  # 0 keeps the concatenated descriptor (512 + 1024 = 1536 with both layers).
+  embed_dim: 0
+  coreset_ratio: 0.01
+  sampler: coreset
+  neighborhood: 3
+  # Neighbours used only to reweight the image-level score (Roth et al.).
+  reweight_neighbors: 9
+  proj_dim: 128
+  gaussian_sigma: 4.0
+
+autoencoder:
+  epochs: 20
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.00001
+  gaussian_sigma: 4.0
+
+# Layer / coreset ablations. The main table always uses the patchcore block above.
+ablation_categories: [bottle, carpet]
+ablation_layers:
+  - [layer2]
+  - [layer3]
+  - [layer2, layer3]
+ablation_coreset_ratios: [0.01, 0.1, 0.25]
+ablation_samplers: [coreset, random]
+
+categories:
+  - bottle
+  - cable
+  - capsule
+  - carpet
+  - grid
+  - hazelnut
+  - leather
+  - metal_nut
+  - pill
+  - screw
+  - tile
+  - toothbrush
+  - transistor
+  - wood
+  - zipper
