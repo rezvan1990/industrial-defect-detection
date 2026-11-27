@@ -163,6 +163,67 @@ The other categories, same layout:
 ![wood](assets/wood.png)
 ![zipper](assets/zipper.png)
 
+## Inspection desk
+
+The benchmark above is offline. The online pieces are a small QC loop around the same PatchCore code: an API, a demo, a dashboard, and alerts. Live counts start empty. They are not the MVTec numbers.
+
+```mermaid
+flowchart LR
+  cam[Camera or upload] --> api[FastAPI /predict]
+  demo[Gradio demo] --> api
+  api --> model[PatchCore memory bank]
+  api --> db[(SQLite inspections)]
+  api --> alerts[Alerts]
+  alerts --> hook[Webhook]
+  alerts --> slack[Slack]
+  alerts --> mail[Email]
+  alerts --> log[JSON log]
+  db --> dash[Streamlit dashboard]
+  dash --> calc["Savings calculator (estimate)"]
+```
+
+![Same layout as a static diagram](assets/architecture.png)
+
+`docker compose up --build` starts three services: the API on port 8000, the Gradio demo on 7860, and the Streamlit desk on 8501. They share one SQLite file. The API image is large because it installs the CPU PyTorch stack. First startup also downloads the WideResNet-50 weights (about 132 MB) into the torch cache volume.
+
+```bash
+cp .env.example .env
+docker compose up --build
+curl -s localhost:8000/health
+curl -s -F file=@some.png localhost:8000/predict
+```
+
+Without Docker, from this repo:
+
+```bash
+pip install -r requirements.txt -r requirements-qc.txt
+PYTHONPATH=src python -m uvicorn iad.qc.api:app --port 8000
+PYTHONPATH=src python app.py
+PYTHONPATH=src python -m streamlit run src/iad/qc/dashboard.py
+```
+
+`POST /predict` returns the raw score, the threshold, a defective flag, and a PNG heatmap (base64). The heatmap is scaled for display; the score is not. `GET /health` says whether a checkpoint is loaded.
+
+The file `checkpoints/published/toothbrush.npz` is the memory bank from a fresh fit of the same config (seed 42, 1% coreset, layer2+layer3). Its decision threshold is the 99th percentile of the training image scores, **1.774**, which matches `results/toothbrush.json`. Scoring the 42 toothbrush test images with that file reproduces the benchmark image AUROC of 0.911, and the threshold flags 30 of 30 defects and 4 of 12 good images, the same split as the threshold table. It is a toothbrush model. Other categories need their own export (`python scripts/export_checkpoint.py --category bottle`) and are not in the checkpoint.
+
+### Alerts
+
+A defective score always appends a JSON line to `QC_ALERT_LOG` (default `data/qc/alerts.jsonl`). On top of that, set any of:
+
+- `QC_WEBHOOK_URL` for a JSON POST of the event
+- `QC_SLACK_WEBHOOK_URL` for a Slack incoming webhook (`{"text": "..."}`)
+- `QC_ALERT_EMAIL_TO`, `QC_SMTP_HOST`, and `QC_SMTP_FROM` for email (optional `QC_SMTP_USER` / `QC_SMTP_PASSWORD`)
+
+A channel that errors is recorded and the others still run. See `.env.example`.
+
+### Savings calculator
+
+`GET /savings` and the bottom of the dashboard multiply the **measured** mean PatchCore latency (40.6 ms/image, the mean of the 15 category timings) by numbers you type: images per shift, shifts per year, seconds a person spends per image, an hourly wage, and how often you still review a flag. The response is marked `not_a_measurement`. It is not a saving observed in a plant, and the default form values are examples, not data.
+
+### Hugging Face demo
+
+I did not publish a Space. That needs a Hugging Face account, which this environment does not have. The repo is ready for one: root `app.py` is the Gradio app, and `demo/README.md` has the Space front matter (`sdk: gradio`, `sdk_version: 5.9.1`, `app_file: app.py`). Create a Gradio Space from this repo, or push the repo and paste that front matter into the Space README. The Space will download WideResNet-50 on first boot and score with the toothbrush checkpoint. Set `QC_API_URL` if you would rather have the demo call an API you host.
+
 ## How to run
 
 ```bash
@@ -172,7 +233,8 @@ pip install -r requirements.txt
 python scripts/download_mvtec.py
 python run.py --category bottle
 python scripts/run_all.py          # all 15 categories; ablations on bottle and carpet
-python -m unittest discover -s tests
+python -m unittest discover -s tests   # model tests; needs PyTorch
+PYTHONPATH=src python -m pytest tests/test_api.py tests/test_alerts.py tests/test_savings.py tests/test_store.py tests/test_metrics.py
 ```
 
 `requirements.txt` pins the CPU wheels of PyTorch 2.15. The download script pulls the official archive from a public Hugging Face mirror and checks the sha256 (`cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d`). Images are written under `data/` and are gitignored. WideResNet-50 weights go to the torch cache, also not committed.
@@ -188,15 +250,16 @@ python run.py --category bottle --coreset-ratio 0.1
 ## Layout
 
 ```
-run.py                  one category
-scripts/download_mvtec.py
-scripts/run_all.py
-scripts/plot_summary.py
-configs/default.yaml
-src/iad/                data, PatchCore, autoencoder, metrics, figures
-tests/                  AUROC, PRO, coreset, loader
-results/                one json per category, plus ablation json
-assets/                 qualitative figures and the bar chart
+run.py                         one category of the benchmark
+app.py                         Gradio entry, also the Hugging Face app file
+docker-compose.yml             API, demo, dashboard
+src/iad/qc/                    API, alerts, store, calculator, dashboard
+checkpoints/published/         toothbrush PatchCore memory bank
+scripts/export_checkpoint.py
+demo/README.md                 Space front matter and deploy steps
+.github/workflows/ci.yml       ruff + pytest, no dataset download
+results/                       benchmark json
+assets/                        figures, including the architecture diagram
 ```
 
 ## References

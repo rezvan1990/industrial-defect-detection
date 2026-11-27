@@ -1,0 +1,68 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      QC_DETECTOR: ${QC_DETECTOR:-auto}
+      QC_CHECKPOINT: /app/checkpoints/published/toothbrush.npz
+      QC_DB_PATH: /data/inspections.db
+      QC_ALERT_LOG: /data/alerts.jsonl
+      QC_SUMMARY_PATH: /app/results/summary.json
+      QC_WEBHOOK_URL: ${QC_WEBHOOK_URL:-}
+      QC_SLACK_WEBHOOK_URL: ${QC_SLACK_WEBHOOK_URL:-}
+      QC_ALERT_EMAIL_TO: ${QC_ALERT_EMAIL_TO:-}
+      QC_SMTP_HOST: ${QC_SMTP_HOST:-}
+      QC_SMTP_PORT: ${QC_SMTP_PORT:-587}
+      QC_SMTP_USER: ${QC_SMTP_USER:-}
+      QC_SMTP_PASSWORD: ${QC_SMTP_PASSWORD:-}
+      QC_SMTP_FROM: ${QC_SMTP_FROM:-}
+    volumes:
+      - qcdata:/data
+      - torchcache:/home/qc/.cache/torch
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 180s
+
+  demo:
+    build: .
+    command: ["python", "/app/app.py"]
+    ports:
+      - "7860:7860"
+    environment:
+      QC_API_URL: http://api:8000
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRADIO_SERVER_PORT: "7860"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  dashboard:
+    build: .
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - src/iad/qc/dashboard.py
+      - --server.port
+      - "8501"
+      - --server.address
+      - 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      QC_DB_PATH: /data/inspections.db
+      QC_ALERT_LOG: /data/alerts.jsonl
+      QC_SUMMARY_PATH: /app/results/summary.json
+    volumes:
+      - qcdata:/data
+    depends_on:
+      - api
+
+volumes:
+  qcdata:
+  torchcache:

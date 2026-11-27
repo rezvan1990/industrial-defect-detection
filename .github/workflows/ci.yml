@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lint and the QC test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff==0.8.4 pytest==8.3.4 fastapi==0.115.6 httpx==0.28.1 \
+            python-multipart==0.0.20 pillow==11.3.0 numpy==2.5.4 \
+            scikit-learn==1.9.1 scipy==1.18.1
+      - name: Lint
+        run: ruff check app.py src/iad/qc tests/test_api.py tests/test_alerts.py tests/test_savings.py tests/test_store.py
+      - name: Test on fake images, no dataset and no model weights
+        run: |
+          pytest -q \
+            tests/test_api.py \
+            tests/test_alerts.py \
+            tests/test_savings.py \
+            tests/test_store.py \
+            tests/test_metrics.py
