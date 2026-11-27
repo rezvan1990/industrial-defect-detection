@@ -325,6 +325,39 @@ class PatchCore:
         }
 
     @torch.inference_mode()
+    def score_images(self, images: torch.Tensor) -> tuple[np.ndarray, np.ndarray]:
+        """Score a batch of images already resized to the training resolution.
+
+        ``images`` is float32, shape (B, 3, H, W), values in [0, 1].
+        Returns the reweighted image score for each image and the smoothed
+        anomaly map at image resolution.
+        """
+        if self.memory is None or self.spatial is None:
+            raise RuntimeError("Call fit() or load a memory bank before score_images().")
+        if images.ndim != 4 or images.shape[1] != 3:
+            raise ValueError(f"expected (B, 3, H, W), got {tuple(images.shape)}")
+        extractor = self._ensure_extractor()
+        maps = extractor(images)
+        patches, spatial = embed_patches(maps, self.layers, self.neighborhood, self.embed_dim)
+        if spatial != self.spatial:
+            raise RuntimeError(f"patch grid changed from {self.spatial} to {spatial}")
+        flat = patches.reshape(-1, patches.shape[-1]).cpu().float()
+        distances, nn_index = _nearest(flat, self.memory)
+        batch_size = int(images.shape[0])
+        height, width = spatial
+        channels = flat.shape[1]
+        score_map = distances.reshape(batch_size, height, width)
+        nn_map = nn_index.reshape(batch_size, height, width)
+        feat_map = flat.reshape(batch_size, height, width, channels)
+        weighted = reweighted_image_scores(
+            score_map, nn_map, feat_map, self.memory, self.reweight_neighbors
+        )
+        _raw, smooth = _upsample_maps(
+            score_map, (int(images.shape[-2]), int(images.shape[-1])), self.gaussian_sigma
+        )
+        return weighted.numpy().astype(np.float64), smooth.astype(np.float32)
+
+    @torch.inference_mode()
     def predict(self, dataset) -> PatchCorePrediction:
         if self.memory is None or self.spatial is None:
             raise RuntimeError("Call fit() or build_memory() before predict().")

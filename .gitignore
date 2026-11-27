@@ -5,14 +5,16 @@ data/
 *.tar.gz
 *.zip
 
-# Weights and embeddings
+# Weights and embeddings. The one published PatchCore memory bank is tracked.
 *.pth
 *.pt
 *.ckpt
 *.npy
 *.npz
 embeddings/
-checkpoints/
+checkpoints/*
+!checkpoints/published/
+!checkpoints/published/*.npz
 
 # Python
 .venv/
