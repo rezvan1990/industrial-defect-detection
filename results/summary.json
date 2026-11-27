@@ -1,0 +1,318 @@
+{
+  "rows": [
+    {
+      "category": "bottle",
+      "method": "autoencoder",
+      "image_auroc": 0.7,
+      "pixel_auroc": 0.7372663220223011,
+      "pro": 0.42913814312885656,
+      "ms_per_image": 23.31933149397661,
+      "n_train": 209,
+      "n_test": 83
+    },
+    {
+      "category": "bottle",
+      "method": "patchcore",
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9852558341106656,
+      "pro": 0.9331608165567573,
+      "ms_per_image": 44.583819819278574,
+      "n_train": 209,
+      "n_test": 83
+    },
+    {
+      "category": "cable",
+      "method": "autoencoder",
+      "image_auroc": 0.5689655172413792,
+      "pixel_auroc": 0.7180715524142169,
+      "pro": 0.38342407549074586,
+      "ms_per_image": 45.99066431333389,
+      "n_train": 224,
+      "n_test": 150
+    },
+    {
+      "category": "cable",
+      "method": "patchcore",
+      "image_auroc": 0.9934407796101948,
+      "pixel_auroc": 0.9866005960850457,
+      "pro": 0.9292909082700318,
+      "ms_per_image": 43.03669121999822,
+      "n_train": 224,
+      "n_test": 150
+    },
+    {
+      "category": "capsule",
+      "method": "autoencoder",
+      "image_auroc": 0.6928599920223375,
+      "pixel_auroc": 0.9046117313872484,
+      "pro": 0.7352323863438718,
+      "ms_per_image": 43.29484186363667,
+      "n_train": 219,
+      "n_test": 132
+    },
+    {
+      "category": "capsule",
+      "method": "patchcore",
+      "image_auroc": 0.981651376146789,
+      "pixel_auroc": 0.9861953310779462,
+      "pro": 0.90759741877206,
+      "ms_per_image": 39.681311181821556,
+      "n_train": 219,
+      "n_test": 132
+    },
+    {
+      "category": "carpet",
+      "method": "autoencoder",
+      "image_auroc": 0.5995184590690209,
+      "pixel_auroc": 0.8420068566355536,
+      "pro": 0.5485661660347076,
+      "ms_per_image": 38.662512923075646,
+      "n_train": 280,
+      "n_test": 117
+    },
+    {
+      "category": "carpet",
+      "method": "patchcore",
+      "image_auroc": 0.9887640449438202,
+      "pixel_auroc": 0.9884158323176446,
+      "pro": 0.9271920005195685,
+      "ms_per_image": 45.94679011966153,
+      "n_train": 280,
+      "n_test": 117
+    },
+    {
+      "category": "grid",
+      "method": "autoencoder",
+      "image_auroc": 0.6758563074352548,
+      "pixel_auroc": 0.67507973822767,
+      "pro": 0.26877893822302606,
+      "ms_per_image": 20.087537128207398,
+      "n_train": 264,
+      "n_test": 78
+    },
+    {
+      "category": "grid",
+      "method": "patchcore",
+      "image_auroc": 0.9690893901420217,
+      "pixel_auroc": 0.9653721779996122,
+      "pro": 0.8656480066810254,
+      "ms_per_image": 38.6032454743646,
+      "n_train": 264,
+      "n_test": 78
+    },
+    {
+      "category": "hazelnut",
+      "method": "autoencoder",
+      "image_auroc": 0.9660714285714286,
+      "pixel_auroc": 0.9749612271579666,
+      "pro": 0.9031272589931657,
+      "ms_per_image": 40.764804454544326,
+      "n_train": 391,
+      "n_test": 110
+    },
+    {
+      "category": "hazelnut",
+      "method": "patchcore",
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9869909683815676,
+      "pro": 0.9287349324195725,
+      "ms_per_image": 42.376487445463596,
+      "n_train": 391,
+      "n_test": 110
+    },
+    {
+      "category": "leather",
+      "method": "autoencoder",
+      "image_auroc": 0.8705842391304347,
+      "pixel_auroc": 0.9578976812654767,
+      "pro": 0.8910384907261125,
+      "ms_per_image": 38.52616813709677,
+      "n_train": 245,
+      "n_test": 124
+    },
+    {
+      "category": "leather",
+      "method": "patchcore",
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9914109635925533,
+      "pro": 0.9636671827361439,
+      "ms_per_image": 46.89478811291514,
+      "n_train": 245,
+      "n_test": 124
+    },
+    {
+      "category": "metal_nut",
+      "method": "autoencoder",
+      "image_auroc": 0.3304007820136853,
+      "pixel_auroc": 0.7297051538670476,
+      "pro": 0.3431593454753016,
+      "ms_per_image": 20.672739330435117,
+      "n_train": 220,
+      "n_test": 115
+    },
+    {
+      "category": "metal_nut",
+      "method": "patchcore",
+      "image_auroc": 0.9912023460410557,
+      "pixel_auroc": 0.9886323546360554,
+      "pro": 0.9296734080766724,
+      "ms_per_image": 39.87807460001062,
+      "n_train": 220,
+      "n_test": 115
+    },
+    {
+      "category": "pill",
+      "method": "autoencoder",
+      "image_auroc": 0.6050190943807965,
+      "pixel_auroc": 0.876384985998359,
+      "pro": 0.801146357460452,
+      "ms_per_image": 27.332270868264132,
+      "n_train": 267,
+      "n_test": 167
+    },
+    {
+      "category": "pill",
+      "method": "patchcore",
+      "image_auroc": 0.9459901800327332,
+      "pixel_auroc": 0.9820047586734569,
+      "pro": 0.931791542469327,
+      "ms_per_image": 38.89987799999278,
+      "n_train": 267,
+      "n_test": 167
+    },
+    {
+      "category": "screw",
+      "method": "autoencoder",
+      "image_auroc": 0.8516089362574298,
+      "pixel_auroc": 0.9597279550611408,
+      "pro": 0.8536048662492448,
+      "ms_per_image": 18.613959087502963,
+      "n_train": 320,
+      "n_test": 160
+    },
+    {
+      "category": "screw",
+      "method": "patchcore",
+      "image_auroc": 0.9178110268497642,
+      "pixel_auroc": 0.9681935453930146,
+      "pro": 0.8663639702279321,
+      "ms_per_image": 45.38600773124131,
+      "n_train": 320,
+      "n_test": 160
+    },
+    {
+      "category": "tile",
+      "method": "autoencoder",
+      "image_auroc": 0.7193362193362194,
+      "pixel_auroc": 0.3796182552532956,
+      "pro": 0.3163117756175354,
+      "ms_per_image": 28.322861470085503,
+      "n_train": 230,
+      "n_test": 117
+    },
+    {
+      "category": "tile",
+      "method": "patchcore",
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9580828607737141,
+      "pro": 0.8324610343306645,
+      "ms_per_image": 36.22824088033201,
+      "n_train": 230,
+      "n_test": 117
+    },
+    {
+      "category": "toothbrush",
+      "method": "autoencoder",
+      "image_auroc": 0.4722222222222222,
+      "pixel_auroc": 0.7607366537857516,
+      "pro": 0.37394310240471346,
+      "ms_per_image": 36.48249949999029,
+      "n_train": 60,
+      "n_test": 42
+    },
+    {
+      "category": "toothbrush",
+      "method": "patchcore",
+      "image_auroc": 0.9111111111111111,
+      "pixel_auroc": 0.986570107835964,
+      "pro": 0.8479131799408495,
+      "ms_per_image": 30.671884023810154,
+      "n_train": 60,
+      "n_test": 42
+    },
+    {
+      "category": "transistor",
+      "method": "autoencoder",
+      "image_auroc": 0.42666666666666664,
+      "pixel_auroc": 0.6004675705297398,
+      "pro": 0.37813510349913354,
+      "ms_per_image": 41.72016294000059,
+      "n_train": 213,
+      "n_test": 100
+    },
+    {
+      "category": "transistor",
+      "method": "patchcore",
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9811557702842838,
+      "pro": 0.9466055514194504,
+      "ms_per_image": 35.047956829985196,
+      "n_train": 213,
+      "n_test": 100
+    },
+    {
+      "category": "wood",
+      "method": "autoencoder",
+      "image_auroc": 0.9570175438596491,
+      "pixel_auroc": 0.7814029372735982,
+      "pro": 0.6177174931462548,
+      "ms_per_image": 40.64502329114061,
+      "n_train": 247,
+      "n_test": 79
+    },
+    {
+      "category": "wood",
+      "method": "patchcore",
+      "image_auroc": 0.9885964912280703,
+      "pixel_auroc": 0.93538240997202,
+      "pro": 0.8413321442663504,
+      "ms_per_image": 37.72491953166053,
+      "n_train": 247,
+      "n_test": 79
+    },
+    {
+      "category": "zipper",
+      "method": "autoencoder",
+      "image_auroc": 0.860031512605042,
+      "pixel_auroc": 0.8800920540237501,
+      "pro": 0.6214253413110081,
+      "ms_per_image": 18.35268192052962,
+      "n_train": 240,
+      "n_test": 151
+    },
+    {
+      "category": "zipper",
+      "method": "patchcore",
+      "image_auroc": 0.9842436974789917,
+      "pixel_auroc": 0.9827637477351742,
+      "pro": 0.9365593910730252,
+      "ms_per_image": 44.546638450329006,
+      "n_train": 240,
+      "n_test": 151
+    }
+  ],
+  "mean": {
+    "patchcore": {
+      "image_auroc": 0.9781266962389701,
+      "pixel_auroc": 0.9782018172579146,
+      "pro": 0.9058660991839621,
+      "n_categories": 15
+    },
+    "autoencoder": {
+      "image_auroc": 0.686410594720771,
+      "pixel_auroc": 0.7852020449935411,
+      "pro": 0.564316589606942,
+      "n_categories": 15
+    }
+  }
+}

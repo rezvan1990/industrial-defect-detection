@@ -1,0 +1,10 @@
+{
+  "python": "3.12.3",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.4",
+  "cuda": false,
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cpu_count": 4,
+  "seed": 42,
+  "image_size": 224
+}
